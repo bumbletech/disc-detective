@@ -321,7 +321,11 @@ def setup(root):
     for opt, val in (("*Menu.background", CARD), ("*Menu.foreground", INK), ("*Menu.activeBackground", BRASS_200),
                      ("*Menu.activeForeground", INK), ("*Menu.font", (SANS, 9)), ("*Toplevel.background", VELLUM_100),
                      ("*Text.background", CARD), ("*Text.foreground", INK), ("*Text.selectBackground", BRASS_300),
-                     ("*TCombobox*Listbox.background", CARD)):
+                     # (every colour, not just the background: Tk's own follow the Mac's dark mode, white on our cream)
+                     ("*Text.selectForeground", INK), ("*Text.insertBackground", INK),
+                     ("*TCombobox*Listbox.background", CARD), ("*TCombobox*Listbox.foreground", INK),
+                     ("*TCombobox*Listbox.selectBackground", BRASS_200),
+                     ("*TCombobox*Listbox.selectForeground", INK)):
         root.option_add(opt, val)
     base = (SANS, 9)
     st.configure(".", background=VELLUM_100, foreground=INK, font=base, bordercolor=BRASS_400,

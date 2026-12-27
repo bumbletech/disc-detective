@@ -777,6 +777,20 @@ def test_first_run_offers_imdb_when_only_its_credits_are_missing(tmp_path, monke
     assert not asked and len(refreshed) == 1
 
 
+def test_a_dropdown_list_reads_in_dark_mode(gui):
+    """A drop-down's list says all its colours: Tk's own text colour follows the Mac's dark mode, white on the
+    app's cream card (Edit titles' types: only the highlighted one could be read)."""
+    root, made, pump = gui
+    from disc_detective import theme
+    theme.setup(root)
+    box = tk.ttk.Combobox(root, values=("Extra", "Trailer"))
+    listbox = "%s.f.l" % root.tk.call("ttk::combobox::PopdownWindow", box)
+    want = {"background": theme.CARD, "foreground": theme.INK,
+            "selectbackground": theme.BRASS_200, "selectforeground": theme.INK}
+    assert {k: str(root.tk.call(listbox, "cget", "-" + k)) for k in want} == want
+    box.destroy()
+
+
 def test_nothing_clicked_shows_a_focus_outline(gui):
     root, made, pump = gui
     from disc_detective import theme
